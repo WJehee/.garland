@@ -46,6 +46,9 @@
                 `rsync -rlt --delete -e "ssh -i ~/.ssh/playground" ./dist/ playground@88.198.175.151:<site>/`
                 It is then served at `https://playground.wouterjehee.com/<site>/`, behind authelia. Use the project name as `<site>` unless I say otherwise. Sites must use relative URLs, because they are served from a subdirectory. The `playground` account can only run rsync, confined to the playground web root, and a permission rule already allows rsync to this host.
 
+                # Herdr
+                When running inside herdr (`HERDR_SOCKET_PATH` is set), delegate work per project: each project gets its own herdr workspace with its own Claude session, and work on a project goes to that project's session rather than being done from the current one. Reuse a project's existing workspace if there is one (`herdr workspace list`); otherwise open one with `herdr-dev <project dir>`, which starts claude on the left and a shell on the right. Hand the task over to the claude pane with `herdr pane send-text` (which does not press Enter, so follow it with `herdr pane send-keys`), with enough context for a fresh session to pick it up; `herdr pane read` shows its progress.
+
                 # Writing
                 When writing, please do not use em dashes and emoji's 🙏.
 
