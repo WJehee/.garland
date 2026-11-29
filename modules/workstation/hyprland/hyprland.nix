@@ -201,6 +201,20 @@
                         border_size = 0;
                         stay_focused = true;
                     }
+                    # The polkit password prompt (e.g. KeePassXC quick unlock
+                    # after the database locks) maps while the requesting app
+                    # still holds focus, which takes it right back, so typing
+                    # went to the app instead of the prompt. stay_focused pins
+                    # focus to the prompt until it closes. The regex also
+                    # covers the org.hyprland.hyprpolkitagent app id, since
+                    # the class string differs between hyprpolkitagent
+                    # releases.
+                    {
+                        match = { class = "(org\\.hyprland\\.)?hyprpolkitagent"; };
+                        float = true;
+                        center = true;
+                        stay_focused = true;
+                    }
                 ];
             };
         };
