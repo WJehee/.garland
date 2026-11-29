@@ -192,6 +192,29 @@
                         match = { float = true; };
                         float = true;
                     }
+                    # GTK file choosers (librewolf's own dialog, and the portal
+                    # one other apps get) restore a remembered size that can
+                    # exceed the monitor, pushing the Cancel/Save buttons off
+                    # screen. Force a size that always fits. Firefox-based
+                    # browsers use their native GTK dialog (not the portal)
+                    # outside flatpak, so their dialogs carry the browser's
+                    # class and can only be told apart by the English titles
+                    # Firefox and GTK give them; add titles here when a picker
+                    # slips through (check with `hyprctl activewindow`).
+                    {
+                        match = {
+                            float = true;
+                            title = "^(Save As|Save File|Save Image|Open File|Open Files|File Upload|Enter name of file to save to.*|Select (a )?(Folder|File).*|Choose .*(Folder|Directory|File).*)$";
+                        };
+                        size = "monitor_w*0.5 monitor_h*0.6";
+                        center = true;
+                    }
+                    {
+                        match = { class = "xdg-desktop-portal-gtk"; };
+                        float = true;
+                        size = "monitor_w*0.5 monitor_h*0.6";
+                        center = true;
+                    }
                     # wofi (still used as dmenu for the wordlist picker) floats
                     # centered above the tiled windows
                     {
