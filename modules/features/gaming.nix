@@ -63,6 +63,23 @@
                     match.class = "^steam_app_1245620$";
                     fullscreen = true;
                 }
+                {
+                    # Cyberpunk 2077 (Steam app id 1091500) under Proton maps
+                    # its window as a floating XWayland window partly
+                    # off-screen, in both its "Fullscreen" and "Windowed
+                    # Borderless" modes, and Wine then asks to leave
+                    # fullscreen again, undoing `fullscreen = true` on its own.
+                    # suppress_event makes Hyprland ignore the game's own
+                    # fullscreen and maximize requests so the rule sticks. The
+                    # REDlauncher runs under the same class, so the game
+                    # window is singled out by its title.
+                    match = {
+                        class = "^steam_app_1091500$";
+                        title = "^Cyberpunk 2077.*";
+                    };
+                    fullscreen = true;
+                    suppress_event = "fullscreen maximize";
+                }
             ];
         };
     };
