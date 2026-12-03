@@ -5,6 +5,15 @@
         stylix = {
             enable = true;
             autoEnable = false;
+            # Stylix master still declares release 26.11 while nixos-unstable
+            # and home-manager master moved to 27.05, so its release checks
+            # warn on every evaluation. Setting this on the NixOS side also
+            # silences the home-manager check, because the home-manager
+            # integration inherits enableReleaseChecks from the system config.
+            # TODO: remove once stylix/release.nix on master says 27.05
+            # (https://github.com/nix-community/stylix/blob/master/stylix/release.nix);
+            # no upstream issue tracks the bump yet.
+            enableReleaseChecks = false;
 
             base16Scheme = "${pkgs.base16-schemes}/share/themes/nord.yaml";
             polarity = "dark";
