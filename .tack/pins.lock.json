@@ -1,4 +1,22 @@
 {
+  "$declared": {
+    "blotter": "git+ssh://git@github.com/WJehee/blotter.git",
+    "deploy-rs": "github:serokell/deploy-rs",
+    "disko": "github:nix-community/disko",
+    "flake-parts": "github:hercules-ci/flake-parts",
+    "galeharp": "github:WJehee/galeharp",
+    "hermes-agent": "github:NousResearch/hermes-agent",
+    "home-manager": "github:nix-community/home-manager",
+    "import-tree": "github:vic/import-tree",
+    "loodsenboekje": "github:wjehee/loodsenboekje.com",
+    "nixos-hardware": "github:nixos/nixos-hardware/master",
+    "nixos-mailserver": "gitlab:simple-nixos-mailserver/nixos-mailserver",
+    "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
+    "nixvim": "github:nix-community/nixvim",
+    "sops-nix": "github:Mic92/sops-nix",
+    "stylix": "github:danth/stylix",
+    "tangled": "https://tangled.org/tangled.org/core/archive/master.tar.gz"
+  },
   "blotter": {
     "type": "git",
     "url": "ssh://git@github.com/WJehee/blotter.git",
@@ -11,9 +29,10 @@
     "type": "github",
     "owner": "serokell",
     "repo": "deploy-rs",
-    "rev": "dcc5dde3edaccd5accc6d1e99f1cccd8718fffc3",
-    "narHash": "sha256-+6Ox2II8xsxBLgtvJ2i7Ho+6wB1tISVt3MfhS0BmlEA=",
-    "lastModified": 1796144465
+    "rev": "34e1c5895f8bfd00e2dfb12548c0041407dce717",
+    "narHash": "sha256-ea7wYJkqFgqdr4+mw1XCdykljxRPCiLioTpwLPr5jXg=",
+    "lastModified": 1796424812,
+    "public": true
   },
   "disko": {
     "type": "github",
@@ -43,17 +62,19 @@
     "type": "github",
     "owner": "NousResearch",
     "repo": "hermes-agent",
-    "rev": "037b3db9cfc5e4de5c77b2bd2d490abf619e00b4",
-    "narHash": "sha256-iATZeoZa+VSAWzH9848trknLbcEOfUwPqtZyWpv1xYM=",
-    "lastModified": 1796321953
+    "rev": "5ba2a34cf409732fc43af21b10ddf0ed2d3817f2",
+    "narHash": "sha256-sVnndwXgQ7V8JfQiSmpDOOl0BRoMG25UxGxqlLz0oD8=",
+    "lastModified": 1796544803,
+    "public": true
   },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
-    "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
-    "lastModified": 1796309565
+    "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
+    "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
+    "lastModified": 1796531898,
+    "public": true
   },
   "import-tree": {
     "type": "github",
@@ -99,9 +120,10 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nixvim",
-    "rev": "7d41d2cb455a3f1426e36339832b032731ef7d8b",
-    "narHash": "sha256-4gPWTIkBtpaCcMT4cdCvWtgMEJ0x4HTLpZMoA9AnIoA=",
-    "lastModified": 1796144338
+    "rev": "070b345db450ac19f7da2c2782c4af59740d5872",
+    "narHash": "sha256-TqEYVphr9p7RNjDvKvQvd3O+Us1c2eGW1eFLfx7zp/0=",
+    "lastModified": 1796442931,
+    "public": true
   },
   "sops-nix": {
     "type": "github",
@@ -115,14 +137,15 @@
     "type": "github",
     "owner": "danth",
     "repo": "stylix",
-    "rev": "3482216365d1a373c31b5d500a8671ff78f66a10",
-    "narHash": "sha256-Mv2wmGmur+kkEF3WdSfqrwrraAbRTnYjMPKVoWHpLd8=",
-    "lastModified": 1795894783
+    "rev": "2cb86ec704362b44bac4e3659af05f0b7c875217",
+    "narHash": "sha256-EL5vU9eD5SHjqjgd7XnTiAUGw2YQWBXVftq3Q709tFw=",
+    "lastModified": 1796333424,
+    "public": true
   },
   "tangled": {
     "type": "tarball",
-    "url": "https://mirror.tangled.network/xrpc/org.tangled.temp.git.getArchive?repo=did%3Aplc%3Aj5hmlfdrwkvtxm7cjmu7j2is&ref=9692f4b032e6e6ea0241ce616122dba8e52171d6&format=tar.gz&prefix=core-master",
-    "narHash": "sha256-2uulY/OYyV3ffuC2jEhOIw4IbQ0UGaPOwgapdyNBcSc=",
+    "url": "https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is/archive/65109580fcb2696bc889ebc1f6a1e6f16e3dcf6c.tar.gz?prefix=core-master",
+    "narHash": "sha256-X8x03FrnMJDs8IAvEslYoX433/tgr1k1Y0EpIxTBknY=",
     "lastModified": 0
   }
 }
