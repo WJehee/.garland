@@ -72,6 +72,14 @@ in {
                     { workspace = "10"; monitor = "HDMI-A-1"; }
                 ];
             };
+            # The RTX 3060 runs the large model in about a second
+            herdr.dictationModel = "large-v3-turbo";
+
+            # Notifications go to the portrait monitor, where herdr runs, so
+            # they stay out of the way of work on the main one. Entries are
+            # noctalia output selectors; the connector name is the form its
+            # example config documents.
+            programs.noctalia.settings.notification.monitors = [ "DP-1" ];
             xdg.configFile."hypr/hyprpaper.conf".text = ''
                 splash = 0
 
