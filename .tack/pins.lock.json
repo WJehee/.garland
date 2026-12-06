@@ -9,6 +9,7 @@
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
     "loodsenboekje": "github:wjehee/loodsenboekje.com",
+    "mattpocock-skills": "github:mattpocock/skills",
     "nixos-hardware": "github:nixos/nixos-hardware/master",
     "nixos-mailserver": "gitlab:simple-nixos-mailserver/nixos-mailserver",
     "nixpkgs": "github:nixos/nixpkgs/nixos-unstable",
@@ -91,6 +92,19 @@
     "rev": "30e0b6d9b4156f1f10cd61a0fe872b69781b3f4d",
     "narHash": "sha256-2nYB7GqoTub9YcthqLTunYC6us8+fqrD/r0VIaMHICY=",
     "lastModified": 1791310893
+  },
+  "mattpocock-skills": {
+    "type": "github",
+    "owner": "mattpocock",
+    "repo": "skills",
+    "rev": "f72828b1963140a33111a18bb3c4c64ebac305bc",
+    "narHash": "sha256-tYJ765Nncko2rgfh5UR1+mOMZTC1VCZCXsMXNBxJTk4=",
+    "lastModified": 1796472294,
+    "archive": {
+      "hash": "sha256-krm0vGLrgY605fM7YR8wVJJFwwOEeZ3XAbHtofOAcjE=",
+      "outHash": "sha256-U4ni8ZPekUI0p2bzyvMnWrWRCuK9fhrPo0QOp6pFliM="
+    },
+    "public": true
   },
   "nixos-hardware": {
     "type": "github",

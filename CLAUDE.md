@@ -28,13 +28,6 @@ just deploy-local <host>  # Same, but build locally and copy the closure (for co
 just audit <host>     # Scan a host closure for known CVEs with vulnxscan (defaults to the running system)
 ```
 
-## Version Control
-
-This project uses **jj (Jujutsu)** backed by git. Always use `jj` commands instead of `git`:
-- `jj status` instead of `git status`
-- `jj log` instead of `git log`
-- `jj new` / `jj commit` instead of `git commit`
-
 ## Architecture
 
 This repository follows the **dendritic pattern** (https://github.com/mightyiam/dendritic): every Nix file under `modules/` is a flake-parts module, auto-imported by **import-tree**. Files and directories prefixed with an underscore are NOT auto-imported (plain NixOS modules referenced by path, e.g. `_hardware-configuration.nix`, `_disk/`).
@@ -81,5 +74,5 @@ Every module that declares `sops.secrets` starts with a "Secrets" comment block 
 - When a workaround exists only because of an actively tracked upstream issue (a library, nixpkgs, a tool), mark it with a `TODO` comment that links the issue and says what to remove or revert once it is fixed upstream. Example: the monospace fallback entries in `modules/workstation/fontconfig.nix` for alacritty issue 481
 - SSH access to the servers and git/jj commit signing use a FIDO2 resident credential on a Nitrokey (`modules/features/nitrokey.nix`, public keys in `modules/_ssh-keys.nix`); there is no gpg-agent and no gpg in the SSH or signing path. Procedures (enrolling a machine, new token, switching to the backup) are in `docs/nitrokey.adoc`
 - AI agents publish static sites for review to the playground on hemlock (`modules/server/playground.nix`): `rsync -rlt --delete -e "ssh -i ~/.ssh/playground" ./dist/ playground@88.198.175.151:<site>/` makes it available at `https://playground.wouterjehee.com/<site>/`, behind authelia. The `playground` account can only run rsync confined to `/var/www/playground`. Sites must use relative URLs
-- Claude Code runs on the host under its built-in sandbox (`modules/dev/claude-sandbox.nix`, home-manager `dev`): Bash commands run in bubblewrap with writes limited to the working directory, and all unix sockets are allowed so the nix daemon and herdr (`HERDR_SOCKET_PATH`) work. The sandbox settings are merged into the mutable `settings.json` at activation. Goose and hermes still run in the rootless podman container of `modules/dev/_sandbox.nix`, so hosts importing `hm.dev` must import `nixos.podman`
+- Claude Code runs on the host under its built-in sandbox (`modules/dev/claude-sandbox.nix`, home-manager `dev`): Bash commands run in bubblewrap with writes limited to the working directory, and all unix sockets are allowed so the nix daemon and herdr (`HERDR_SOCKET_PATH`) work. The sandbox settings are merged into the mutable `settings.json` at activation. A PreToolUse hook (`modules/dev/claude-block-git.nix`) blocks git in jj workspaces and points Claude at the jj equivalent, so jj usage is enforced there rather than asked for in CLAUDE.md. Goose and hermes still run in the rootless podman container of `modules/dev/_sandbox.nix`, so hosts importing `hm.dev` must import `nixos.podman`
 

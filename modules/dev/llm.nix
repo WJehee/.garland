@@ -1,6 +1,23 @@
-{
+{ inputs, ... }: {
     flake.modules.homeManager.dev = { config, lib, pkgs, ... }: let
         claudeDir = lib.escapeShellArg config.programs.claude-code.configDir;
+
+        # Matt Pocock's skills (https://github.com/mattpocock/skills). Only
+        # teach, grill-me and improve-codebase-architecture are wanted; the
+        # others are what those three load by name through the Skill tool
+        # (grill-me is just a trigger for grilling, the architecture review
+        # loads codebase-design, grilling and domain-modeling), so dropping
+        # one breaks the skill that calls it. Each directory is copied whole
+        # because SKILL.md links sibling files such as MISSION-FORMAT.md.
+        pocock = path: "${inputs.mattpocock-skills}/skills/${path}";
+        pocockSkills = {
+            teach = pocock "productivity/teach";
+            grill-me = pocock "productivity/grill-me";
+            grilling = pocock "productivity/grilling";
+            improve-codebase-architecture = pocock "engineering/improve-codebase-architecture";
+            codebase-design = pocock "engineering/codebase-design";
+            domain-modeling = pocock "engineering/domain-modeling";
+        };
     in {
         # rtk lives next to claude-code rather than in the system profile,
         # so the PreToolUse hook below finds it on every host with hm.dev
@@ -25,7 +42,7 @@
             configDir = "${config.xdg.configHome}/claude";
             skills = {
                 init-project = ../../skills/init-project;
-            };
+            } // pocockSkills;
             context = ''
                 # Projects
                 All my machines run NixOS.
@@ -36,10 +53,6 @@
 
                 All projects should have a simple justfile for running common commands for using in the project.
                 Project templates for most languages I use live at https://github.com/wjehee/.garland in the templates folder, exposed as nix flake templates (nix flake init -t). After init, `just init` sets the project name from the directory name.
-
-                I use jj (Jujutsu) as my version control system, backed by git.
-                Always use jj commands instead of git commands whenever possible.
-                For example, use `jj status` instead of `git status`, `jj log` instead of `git log`, etc.
 
                 # Playground
                 To show me a static site or build output for review, publish it to the playground on my VPS:
