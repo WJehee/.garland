@@ -11,10 +11,10 @@
     # the tailnet: sonarr 8989, radarr 7878, lidarr 8686, prowlarr 9696,
     # bazarr 6767. Each app still enforces its own login.
     #
-    # Root folders, the transmission download client and the Prowlarr
-    # application entries are added by wiring.nix. What remains for the web
-    # UIs is adding indexers in Prowlarr and pointing Bazarr at Sonarr and
-    # Radarr.
+    # Root folders, the transmission download client, the Prowlarr
+    # application entries and the connections to Seerr and Bazarr are added
+    # by wiring.nix. What remains for the web UIs is adding indexers in
+    # Prowlarr and choosing subtitle languages and providers in Bazarr.
     flake.modules.nixos.media = { lib, ... }: let
         media = import ./_lib.nix;
         # Everything that creates files or directories inside the library.
