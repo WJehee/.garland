@@ -57,7 +57,11 @@
             krita
             gimp
             blender
-            transmission_4-gtk
-        ];
+        ]
+        # Hosts that import media run the transmission daemon for the arr
+        # apps; a second client there would compete for the same peer port
+        # (51413) and keep downloads outside the library, so they use the
+        # daemon's web UI on port 9091 instead.
+        ++ lib.optional (!config.services.transmission.enable) transmission_4-gtk;
     };
 }

@@ -8,7 +8,7 @@
 
         # Mode 2775: the setgid bit makes new files and directories inherit the
         # media group regardless of which service created them, and group write
-        # lets the arr apps rename and delete files that qbittorrent or bazarr
+        # lets the arr apps rename and delete files that transmission or bazarr
         # created. Root owns the directories so no single service can chown the
         # tree away from the others. The navidrome module declares its own
         # tmpfiles rule for the music folder; that rule is marked "only if

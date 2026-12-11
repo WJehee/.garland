@@ -24,6 +24,10 @@ in {
             nixos.gaming
             # nixos.backup
             nixos.llm
+            # Jellyfin, Seerr, Navidrome and the arr stack (modules/server/media).
+            # Caddy is not enabled here, so the module's public virtual hosts
+            # stay inert and everything is reached on localhost at its port.
+            nixos.media
         ];
 
         networking.hostName = "wisteria";
@@ -40,6 +44,32 @@ in {
         boot.loader.efi.canTouchEfiVariables = true;
         stylix.image = ../../../wallpapers/wisteria-landscape.jpg;
 
+        # Navidrome on the LAN, for Subsonic clients on phones at home. The
+        # media module keeps it on 127.0.0.1 because on oleander caddy fronts
+        # it; this host has no caddy and is not on the tailnet. Plain http,
+        # accepted for the home network only; the 4533 rule opens the port on
+        # every interface, so revisit it if this machine ever sits on an
+        # untrusted network.
+        services.navidrome.settings.Address = "0.0.0.0";
+        networking.firewall.allowedTCPPorts = [ 4533 ];
+
+        # NVENC transcoding on the RTX 3060. The nixpkgs module asserts that
+        # device is set whenever acceleration is enabled and only adds that one
+        # node to DeviceAllow, but nvenc does not write the device into
+        # encoding.xml; CUDA needs the control and uvm nodes as well. Only
+        # written to encoding.xml on first start, later changes are made in the
+        # jellyfin dashboard.
+        services.jellyfin.hardwareAcceleration = {
+            enable = true;
+            type = "nvenc";
+            device = "/dev/nvidia0";
+        };
+        systemd.services.jellyfin.serviceConfig.DeviceAllow = [
+            "/dev/nvidiactl rw"
+            "/dev/nvidia-uvm rw"
+            "/dev/nvidia-uvm-tools rw"
+        ];
+
         home-manager.users.wouter = {
             imports = [
                 hm.workstation
@@ -47,6 +77,32 @@ in {
                 hm.shell
                 hm.dev
                 hm.gaming
+                # A toolbar folder for the media stack imported above. Here
+                # rather than in the media module because the localhost URLs
+                # only hold on this host. The ports come from the NixOS
+                # options so they follow any change there; Jellyfin's 8096 is
+                # fixed by the nixpkgs module, which has no option for it.
+                ({ osConfig, ... }: let
+                    s = osConfig.services;
+                    bookmark = title: port: {
+                        Title = title;
+                        URL = "http://localhost:${toString port}/";
+                        Placement = "toolbar";
+                        Folder = "Media";
+                    };
+                in {
+                    programs.librewolf.policies.Bookmarks = [
+                        (bookmark "Jellyfin" 8096)
+                        (bookmark "Navidrome" s.navidrome.settings.Port)
+                        (bookmark "Seerr" s.seerr.port)
+                        (bookmark "Lidarr" s.lidarr.settings.server.port)
+                        (bookmark "Sonarr" s.sonarr.settings.server.port)
+                        (bookmark "Radarr" s.radarr.settings.server.port)
+                        (bookmark "Prowlarr" s.prowlarr.settings.server.port)
+                        (bookmark "Bazarr" s.bazarr.settings.general.port)
+                        (bookmark "Transmission" s.transmission.settings.rpc-port)
+                    ];
+                })
             ];
             # DO NOT CHANGE THIS after first install
             home.stateVersion = "26.11";

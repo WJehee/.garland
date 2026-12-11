@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Garland is a NixOS configuration repository managing these machines (named after poisonous plants):
 - **foxglove** -- Framework laptop (desktop, x86_64)
 - **wisteria** -- Desktop workstation (x86_64)
-- **oleander** -- Homelab server, hardware not settled yet (likely an Intel NUC): Immich, Gitea and the media stack (Jellyfin, Seerr, Navidrome, Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, qbittorrent) (x86_64)
+- **oleander** -- Homelab server, hardware not settled yet (likely an Intel NUC): Immich, Gitea and the media stack (Jellyfin, Seerr, Navidrome, Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, Transmission) (x86_64)
 - **hemlock** -- VPS server (headless, x86_64)
 - **ivy** -- Raspberry PI running Home Assistant (aarch64)
 - **wormwood** -- Raspberry PI running AdGuard Home, the network DNS filter (aarch64)
