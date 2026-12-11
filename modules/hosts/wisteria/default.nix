@@ -50,6 +50,17 @@ in {
         # accepted for the home network only; the 4533 rule opens the port on
         # every interface, so revisit it if this machine ever sits on an
         # untrusted network.
+        # The tunnel of the media download apps (modules/server/media/vpn.nix),
+        # from Mullvad's configuration for the device "Dreamy Imp", relay
+        # nl-ams-wg-201. Its private key is `mullvad-wireguard-key` in
+        # secrets/wisteria.yaml.
+        media.vpn = {
+            addresses = [ "10.69.75.243/32" "fc00:bbbb:bbbb:bb01::6:4bf2/128" ];
+            dns = [ "100.64.0.7" ];
+            publicKey = "vt+yTcpxWvH8qiSncd1wSPV/78vt2aE2BBU8ZbG7x1Q=";
+            endpoint = "169.150.196.2:51820";
+        };
+
         services.navidrome.settings.Address = "0.0.0.0";
         networking.firewall.allowedTCPPorts = [ 4533 ];
 

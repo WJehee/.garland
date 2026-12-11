@@ -5,9 +5,10 @@
     # subtitles for what Sonarr and Radarr imported.
     #
     # These are admin tools, so unlike Jellyfin they get no public virtual
-    # host. They listen on their default ports on all interfaces, and the
-    # host firewall only lets that through on tailscale0 (garland's tailscale
-    # module trusts that interface). Reach them at http://<host>:<port> over
+    # host. They run in the VPN namespace of vpn.nix, and a proxy exposes
+    # each one's default port on all host interfaces; the host firewall only
+    # lets that through on tailscale0 (garland's tailscale module trusts that
+    # interface). Reach them at http://<host>:<port> over
     # the tailnet: sonarr 8989, radarr 7878, lidarr 8686, prowlarr 9696,
     # bazarr 6767. Each app still enforces its own login.
     #
