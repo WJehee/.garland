@@ -17,7 +17,23 @@
             lib.nameValuePair "home-manager-${user}" {
                 environment.GIO_USE_VFS = "local";
             }
-        ) config.home-manager.users;
+        ) config.home-manager.users // {
+            # NixOS restarts polkitd on every switch that changes
+            # system.path (its restartTriggers), so adding or removing any
+            # package does it. hyprpolkitagent registered with the old polkitd
+            # and never re-registers, after which every authentication request
+            # (e.g. KeePassXC quick unlock) fails without a prompt until the
+            # agent is restarted. Restarting it for every logged in user right
+            # after polkitd comes up keeps the two in step. try-restart leaves
+            # users without a running agent alone, and the trailing true
+            # keeps a missing user manager from failing polkit.service.
+            polkit.postStart = ''
+                loginctl list-users --no-legend | while read -r _ user _; do
+                    systemctl --user --machine="$user@.host" \
+                        try-restart hyprpolkitagent.service || true
+                done
+            '';
+        };
 
         environment.systemPackages = with pkgs; [
             # Desktop environment

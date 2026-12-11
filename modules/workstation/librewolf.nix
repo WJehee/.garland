@@ -14,7 +14,11 @@
                     "layout.css.prefers-color-scheme.content-override" = 0;
                     "privacy.resistFingerprinting" = false;
                     "privacy.fingerprintingProtection" = true;
-                    "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme,-JSLocale";
+                    # All fingerprinting protections except the ones that
+                    # break everyday use: the colour scheme (dark mode),
+                    # the locale, and the timezone (JSDateTimeUTC makes
+                    # every site show times in UTC instead of local time).
+                    "privacy.fingerprintingProtection.overrides" = "+AllTargets,-CSSPrefersColorScheme,-JSLocale,-JSDateTimeUTC";
                     "intl.regional_prefs.use_os_locales" = false;
                     "intl.date_time.pattern_override.date_short" = "dd-MM-yyyy";
                     "intl.date_time.pattern_override.time_short" = "HH:mm";
