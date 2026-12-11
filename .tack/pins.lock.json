@@ -21,9 +21,9 @@
     "type": "git",
     "url": "ssh://git@github.com/WJehee/blotter.git",
     "ref": "HEAD",
-    "rev": "a73ee78ffa681d30165264e8546a8a451ec3f4cc",
-    "narHash": "sha256-jFkIMK4M6P/RJ5q55Tvohl0EPsSbZwFtBj1DQI+ulSg=",
-    "lastModified": 1796997862
+    "rev": "2ab9e6f2a44d0c75abd685b82de9109d93473e66",
+    "narHash": "sha256-33CjdpcT7B0f5cL059673Km2lv9arT407Y9ILEnNlhU=",
+    "lastModified": 1797018096
   },
   "deploy-rs": {
     "type": "github",
@@ -110,9 +110,9 @@
     "type": "gitlab",
     "owner": "simple-nixos-mailserver",
     "repo": "nixos-mailserver",
-    "rev": "2b861e9647772607810df270d7a69de448b2a8de",
-    "narHash": "sha256-a791c+vqAYtTuo4Vlqun3Up/wya7S6bu1fm67fH19Oc=",
-    "lastModified": 1796295246
+    "rev": "70afc8b5550692d1f6a6a9486fb9b729afc7134c",
+    "narHash": "sha256-a5H3wTI30KB2rQYln7TZCPWnZExuEWrzZ3baoytIfZU=",
+    "lastModified": 1797001135
   },
   "nixpkgs": {
     "type": "github",
@@ -152,8 +152,8 @@
   },
   "tangled": {
     "type": "tarball",
-    "url": "https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is/archive/b69910e4942d0656f09a7e41d5246021821d30ca.tar.gz?prefix=core-master",
-    "narHash": "sha256-NO4mpfHYcIWtKpnbNKsB2zra7EPCSSnFkQx5k0+1pkI=",
+    "url": "https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is/archive/734bb88f2164f3dbcbeb98eb49d04d611b324b89.tar.gz?prefix=core-master",
+    "narHash": "sha256-rPliNx2CXpwX91BK4b/mvPNRtRcftWozFlBXwidAnC0=",
     "lastModified": 0
   }
 }
