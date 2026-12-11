@@ -1,7 +1,7 @@
 # Claude Code runs on the host, confined by its own sandbox: Bash commands
 # run under bubblewrap with writes limited to the working directory and
-# network access limited to approved domains. Unlike goose and hermes
-# (./agents.nix), Claude does not run in the podman container of
+# network access limited to approved domains. Unlike goose (./agents.nix),
+# Claude does not run in the podman container of
 # ./_sandbox.nix, so it can drive herdr through HERDR_SOCKET_PATH.
 #
 # In the context of agent-driven herdr workspaces, facing a podman container

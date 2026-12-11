@@ -1,24 +1,19 @@
-# Terminal agent harnesses next to Claude Code: goose, hermes and herdr (a
-# terminal multiplexer for running several agents side by side). Goose and
-# hermes run in the podman sandbox of ./_sandbox.nix, each with its
-# own persistent sandbox home under XDG_DATA_HOME; herdr (./herdr.nix) runs on the host,
-# since it only multiplexes terminals and starts the sandboxed agents.
-# Goose is part of homeManager.dev; hermes is its own homeManager.hermes,
-# which no host currently imports.
+# Terminal agent harnesses next to Claude Code: goose and herdr (a terminal
+# multiplexer for running several agents side by side). Goose runs in the
+# podman sandbox of ./_sandbox.nix, with its own persistent sandbox home under
+# XDG_DATA_HOME; herdr (./herdr.nix) runs on the host, since it only
+# multiplexes terminals and starts the sandboxed agents.
 #
-# Both agents talk to the LiteLLM gateway of nixos.llm: on the host that runs
+# Goose talks to the LiteLLM gateway of nixos.llm: on the host that runs
 # it over the container's loopback, which pasta forwards to the host's; on
 # every other workstation over the home LAN at wisteria.local. The container
 # resolves no mDNS, so the wrapper resolves that name on the host (avahi nss,
 # enabled below) and pins it into the container's /etc/hosts.
 #
-# The wrappers export LITELLM_HOST and LITELLM_API_KEY, the key read at launch
+# The wrapper exports LITELLM_HOST and LITELLM_API_KEY, the key read at launch
 # from the secret below, so it never lands in the store or the session
 # environment. Goose picks the litellm provider up from these variables
-# directly. Hermes keeps its provider choice in its own mutable
-# ~/.hermes/config.yaml (in its sandbox home), so it is pointed at the
-# gateway once with `hermes setup`, choosing the custom provider with base
-# URL `$LITELLM_HOST/v1` and key env `LITELLM_API_KEY`.
+# directly.
 #
 # Secrets, add with `just secrets <host>`:
 #   litellm-master-key: the same value as in secrets/wisteria.yaml, see
@@ -28,7 +23,7 @@
 # database (so no per-client virtual keys), we chose to hand the agents the
 # master key to keep the gateway stateless, accepting that any agent can
 # administer it.
-{ inputs, ... }: let
+_: let
     # The host whose nixos.llm the other workstations use. Changing it means
     # importing nixos.llm there instead.
     gatewayHost = "wisteria";
@@ -65,7 +60,7 @@
 
     podmanAssertion = osConfig: {
         assertion = osConfig.virtualisation.podman.enable;
-        message = "The agent sandboxes (goose, hermes) need podman on the host: import nixos.podman";
+        message = "The goose sandbox needs podman on the host: import nixos.podman";
     };
 in {
     flake.modules.nixos.dev = {
@@ -92,18 +87,6 @@ in {
                     # environment anyway
                     GOOSE_DISABLE_KEYRING = "1";
                 };
-            })
-        ];
-    };
-
-    # Needs nixos.dev on the host for the gateway secret and avahi.
-    flake.modules.homeManager.hermes = args@{ lib, pkgs, osConfig, ... }: {
-        assertions = [ (podmanAssertion osConfig) ];
-
-        home.packages = [
-            (mkWithGateway args {
-                name = "hermes";
-                program = lib.getExe inputs.hermes-agent.packages.${pkgs.stdenv.hostPlatform.system}.default;
             })
         ];
     };

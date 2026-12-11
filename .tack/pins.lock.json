@@ -5,7 +5,6 @@
     "disko": "github:nix-community/disko",
     "flake-parts": "github:hercules-ci/flake-parts",
     "galeharp": "github:WJehee/galeharp",
-    "hermes-agent": "github:NousResearch/hermes-agent",
     "home-manager": "github:nix-community/home-manager",
     "import-tree": "github:vic/import-tree",
     "loodsenboekje": "github:wjehee/loodsenboekje.com",
@@ -22,9 +21,9 @@
     "type": "git",
     "url": "ssh://git@github.com/WJehee/blotter.git",
     "ref": "HEAD",
-    "rev": "c37e7fa62c6c66ce53b88ee7ea9724f2d08ea831",
-    "narHash": "sha256-omvNWTnHTK9CV5gCIoBxWrj4TMweUUPtKwFFerB+sFs=",
-    "lastModified": 1795637667
+    "rev": "a73ee78ffa681d30165264e8546a8a451ec3f4cc",
+    "narHash": "sha256-jFkIMK4M6P/RJ5q55Tvohl0EPsSbZwFtBj1DQI+ulSg=",
+    "lastModified": 1796997862
   },
   "deploy-rs": {
     "type": "github",
@@ -60,15 +59,6 @@
     "narHash": "sha256-Gob7omRHDPsicBezAsZixI41+d1nR9kAM782FZ6BwJU=",
     "lastModified": 1783782184
   },
-  "hermes-agent": {
-    "type": "github",
-    "owner": "NousResearch",
-    "repo": "hermes-agent",
-    "rev": "3f73a080df3561ef5b90c342f7e13ce2dd256321",
-    "narHash": "sha256-EkRcWo7iuUTh/Q/Flng+bIfhhnoC5PqSbuD1fBdAR/o=",
-    "lastModified": 1796982233,
-    "public": true
-  },
   "home-manager": {
     "type": "github",
     "owner": "nix-community",
@@ -98,12 +88,12 @@
     "type": "github",
     "owner": "mattpocock",
     "repo": "skills",
-    "rev": "de544d8daf3a6da0c6e55fee8b0c136bef0b1b8e",
-    "narHash": "sha256-40bcWR+l4kz/PwksVFfNvsf/Il3ByhYYqUK0TOUtrAE=",
-    "lastModified": 1796894158,
+    "rev": "26fa27ad68141638ee4bc87a99b37dbca79a13da",
+    "narHash": "sha256-RPcdUwGU7SzAYaHYAIeFCTlageKF7TOx17rVgL659bE=",
+    "lastModified": 1796996986,
     "archive": {
-      "hash": "sha256-Xk2QQC+QZfbq66DeCjBHzaz+yR/qsFcbHE3/CdHzck8=",
-      "outHash": "sha256-JOHrv55F6uu5cc/LAwPtC2Ar+eX4j1BWZAuGCY7juTw="
+      "hash": "sha256-sL1sB8S2x/xen5DiGcPeguMiU5sMZnywjy3alcGWMjU=",
+      "outHash": "sha256-lOWPjWBLGiK70TZVt2XCGqw4NEHc24NXOem2B+emNLE="
     },
     "public": true
   },
@@ -128,9 +118,9 @@
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "f13cc2263db2091fb4650f8029eb334455cbde33",
-    "narHash": "sha256-MUOpxIfAgUwK21CCfOOVW5fUuVQZp0NF0aIqd5iCPYA=",
-    "lastModified": 1796541329,
+    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
+    "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
+    "lastModified": 1796840808,
     "public": true
   },
   "nixvim": {
@@ -162,8 +152,8 @@
   },
   "tangled": {
     "type": "tarball",
-    "url": "https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is/archive/65109580fcb2696bc889ebc1f6a1e6f16e3dcf6c.tar.gz?prefix=core-master",
-    "narHash": "sha256-X8x03FrnMJDs8IAvEslYoX433/tgr1k1Y0EpIxTBknY=",
+    "url": "https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is/archive/b69910e4942d0656f09a7e41d5246021821d30ca.tar.gz?prefix=core-master",
+    "narHash": "sha256-NO4mpfHYcIWtKpnbNKsB2zra7EPCSSnFkQx5k0+1pkI=",
     "lastModified": 0
   }
 }

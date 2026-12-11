@@ -89,11 +89,6 @@ url = "git+ssh://git@github.com/WJehee/blotter.git"
 [inputs.tangled]
 url = "https://tangled.org/tangled.org/core/archive/master.tar.gz"
 
-# Not following our nixpkgs: hermes is a uv2nix build whose Python package set
-# is resolved against the nixpkgs revision upstream locks and tests in CI.
-[inputs.hermes-agent]
-url = "gh:NousResearch/hermes-agent"
-
 # Not a flake: a plain source tree of agent skills (SKILL.md directories),
 # picked from in modules/dev/llm.nix.
 [inputs.mattpocock-skills]
