@@ -3,7 +3,8 @@
     # and the one torrent client on hosts that import media: the workstation
     # desktop.nix leaves out transmission-gtk when this daemon runs. Torrents
     # added by hand go through the web UI on port 9091 and land in the same
-    # downloads directory.
+    # downloads directory. All of its traffic goes through the VPN, see
+    # vpn.nix.
     flake.modules.nixos.media = { config, lib, pkgs, ... }: let
         media = import ./_lib.nix;
         incomplete = "${media.dirs.downloads}/incomplete";
@@ -27,16 +28,17 @@
                 # arr.nix for the full reasoning.
                 umask = "002";
 
-                # No password: the RPC port is only reachable from localhost
-                # and the tailnet (the firewall trusts tailscale0 and nothing
-                # else opens 9091), and the arr apps connect from localhost,
-                # so their download-client entries stay credential-less. 100.*
-                # is wider than tailscale's 100.64.0.0/10, but Transmission's
-                # whitelist only takes wildcards, and the firewall already
-                # limits who gets that far.
-                rpc-bind-address = "0.0.0.0";
+                # Transmission runs in the VPN namespace of vpn.nix, and every
+                # RPC client, local or over the tailnet, arrives through the
+                # socket proxy there, so from inside the namespace all of them
+                # come from 127.0.0.1. Who may reach the RPC port is therefore
+                # decided by the host firewall in front of the proxy (it
+                # trusts tailscale0 and nothing else opens 9091), which is
+                # also why there is no password and the arr apps'
+                # download-client entries stay credential-less.
+                rpc-bind-address = "127.0.0.1";
                 rpc-whitelist-enabled = true;
-                rpc-whitelist = "127.0.0.1,::1,100.*.*.*";
+                rpc-whitelist = "127.0.0.1";
                 # Kept enabled as protection against DNS rebinding, which
                 # would otherwise let any web page open in a browser on this
                 # host drive the RPC. localhost is always allowed; this adds
