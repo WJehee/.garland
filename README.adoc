@@ -12,7 +12,6 @@ All my configurations are named after poisonous plants, not because I am toxic, 
 * **Hemlock**: my VPS machine
 * **Ivy**: Home Assistant running on a Raspberry PI
 * **Wormwood**: AdGuard Home, the network DNS filter, running on a Raspberry PI
-* **Belladonna**: Raspberry PI with Kodi for watching media
 
 == Structure
 

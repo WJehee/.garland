@@ -82,5 +82,22 @@
                 }
             ];
         };
+
+        # The `fullscreen` window rule above only applies when the window
+        # maps, so a Cyberpunk window that loses fullscreen later (it did
+        # after being moved to another workspace) cannot get it back: its own
+        # requests are suppressed. Re-fullscreen it after every move instead.
+        # The dispatch is deferred because one issued from inside the
+        # move_to_workspace handler is undone by the rest of the move.
+        wayland.windowManager.hyprland.extraLuaFiles."gaming.lua" = ''
+            hl.on("window.move_to_workspace", function(w)
+                if w.class == "steam_app_1091500" and w.title:match("^Cyberpunk 2077") then
+                    local target = "address:" .. w.address
+                    hl.timer(function()
+                        hl.dispatch(hl.dsp.window.fullscreen({ action = "set", window = target }))
+                    end, { timeout = 100, type = "oneshot" })
+                end
+            end)
+        '';
     };
 }

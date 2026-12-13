@@ -21,26 +21,26 @@
     "type": "git",
     "url": "ssh://git@github.com/WJehee/blotter.git",
     "ref": "HEAD",
-    "rev": "58adcadd50ef457d8f6c2d0f65e970abf012f8a4",
-    "narHash": "sha256-cIs5aHdtZImwek+PLcF/8vvcYZwB4EAvv8jZKa20nRQ=",
-    "lastModified": 1797173588
+    "rev": "7abaea1e96181588468d559b2e8016614dca7866",
+    "narHash": "sha256-wXCIQ0HBeXPs9zoyGZekivE1MxZd1tQ4efWHUlF3rqI=",
+    "lastModified": 1797795369
   },
   "deploy-rs": {
     "type": "github",
     "owner": "serokell",
     "repo": "deploy-rs",
-    "rev": "56ceacc7431bf090cfdb7ac397b95bc0c5d47f9a",
-    "narHash": "sha256-qXGanHYAkL9Jrm1B95Objemsn1XQRIwNNgLMizboyeM=",
-    "lastModified": 1796925338,
+    "rev": "0dda8bf218e333833cb7490fab343f86c5e26237",
+    "narHash": "sha256-KFW8PbTm27l0LlIF98I5TprjrFcnWW5trr3DjbMG04U=",
+    "lastModified": 1797272072,
     "public": true
   },
   "disko": {
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "e1bafa5eb173b5449fd61e5cb39ec175418fb15e",
-    "narHash": "sha256-wqU68YYaaIq4x24qBe3IrlnOwxrB5DPYrHY2gbDIcWs=",
-    "lastModified": 1796912355,
+    "rev": "3e14a26897708a94c42a5ffdf1a5b5b20a46138f",
+    "narHash": "sha256-g3pRPnE1Tp53eoaaEpDQSryDX2CSKh25rW2f+Hz+l78=",
+    "lastModified": 1797831594,
     "public": true
   },
   "flake-parts": {
@@ -63,9 +63,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "home-manager",
-    "rev": "e07373d2912055ee814b53067971ab098ac153d6",
-    "narHash": "sha256-Pxvay1c8AFqkWxksNkV3MF1vt8HlNSbP+hqBeVnub4U=",
-    "lastModified": 1797138132,
+    "rev": "1292bd7ad19090ec8257dbbc5ad5eda19e065f0a",
+    "narHash": "sha256-DVhh6FBWhNCP/NzgtHKktI8FXm163JDjpX1DCwShFcg=",
+    "lastModified": 1797815796,
     "public": true
   },
   "import-tree": {
@@ -88,12 +88,12 @@
     "type": "github",
     "owner": "mattpocock",
     "repo": "skills",
-    "rev": "7dd7987c1ed67ba8703b93955830fc755546ec21",
-    "narHash": "sha256-XdcE8AtB1Dfo+TeKo3cHxEHLbrZ8tkifE7/4ZStBIWo=",
-    "lastModified": 1797152205,
+    "rev": "6634aff3416b6cd9cc6ac825ab68349096ff35eb",
+    "narHash": "sha256-4hKYMz0//J5qbnQK8kNRJ5Vf/4oVByDMbnRZwazRuGM=",
+    "lastModified": 1797670499,
     "archive": {
-      "hash": "sha256-2TzbRKQO83D8dWG+cUPCmg5/6dFfSoeh1FIPPUP0LHU=",
-      "outHash": "sha256-zOJju5zW0pg6z/P4TUd+Jj/oNrMedNdgzvwMZUYEY4g="
+      "hash": "sha256-x/dbd3WEzsrBTj48kRsR5VQSbaz0c+6Q/o1uQVvzBmI=",
+      "outHash": "sha256-PYz6nrFLRU5CsFl58UNLxko0yOrP3wxEqyFKjTrfsPk="
     },
     "public": true
   },
@@ -109,17 +109,17 @@
     "type": "gitlab",
     "owner": "simple-nixos-mailserver",
     "repo": "nixos-mailserver",
-    "rev": "1cf224c55844c8a5cdc9cc2c8771a69b7539c733",
-    "narHash": "sha256-KSB6NPIopdWml2DrW2Ar+oC1DQJZuwMFsUIoqyvG1/Y=",
-    "lastModified": 1797123483
+    "rev": "770994b3ff181488c9c5ce5693f584c311531eef",
+    "narHash": "sha256-vx6h6AL+yeLF5yiF4DpkLCwEpoArmwFRwgGqGh6bOv0=",
+    "lastModified": 1797770596
   },
   "nixpkgs": {
     "type": "github",
     "owner": "nixos",
     "repo": "nixpkgs",
-    "rev": "a349d4b3ce421fa2a68b233bf13609665ebf0884",
-    "narHash": "sha256-CiN1yJeCXmymj87irCF6TEvUCqZU7dRwN0C91bQ5t/Y=",
-    "lastModified": 1796840808,
+    "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+    "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+    "lastModified": 1797460341,
     "public": true
   },
   "nixvim": {
@@ -135,9 +135,9 @@
     "type": "github",
     "owner": "Mic92",
     "repo": "sops-nix",
-    "rev": "c60841d57ffe90c58b845298e873b63cca15afdd",
-    "narHash": "sha256-FvrkC+tXHYwaAMUzBfKDwbQIvxBHfwhRmUEOt8Tr8gc=",
-    "lastModified": 1796436265,
+    "rev": "031cadb3ecf121a36c6808fd920bc7475e4215e7",
+    "narHash": "sha256-aE8NIdGrZ/b9c6htSyYU7kl9tEXyLayCduCYMewX1Yw=",
+    "lastModified": 1796704025,
     "public": true
   },
   "stylix": {
@@ -151,8 +151,8 @@
   },
   "tangled": {
     "type": "tarball",
-    "url": "https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is/archive/68d9ef866a2be4ae5030dc56f4adc90c7b87d516.tar.gz?prefix=core-master",
-    "narHash": "sha256-w4Sq/pp1dzhfMuYhki9jGadOq2I5aQcYJWMIeGu8/Ug=",
+    "url": "https://tangled.org/did:plc:j5hmlfdrwkvtxm7cjmu7j2is/archive/bbe9bcbc725f8719481a9d6c30b3fbc55c8fd992.tar.gz?prefix=core-master",
+    "narHash": "sha256-CGQc/9MNJSXk6DKH4WgTrxFnOEo+TepdUcYnSvgKEiA=",
     "lastModified": 0
   }
 }

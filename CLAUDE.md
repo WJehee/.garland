@@ -11,7 +11,6 @@ Garland is a NixOS configuration repository managing these machines (named after
 - **hemlock** -- VPS server (headless, x86_64)
 - **ivy** -- Raspberry PI running Home Assistant (aarch64)
 - **wormwood** -- Raspberry PI running AdGuard Home, the network DNS filter (aarch64)
-- **belladonna** -- Raspberry PI 3 running Kodi as an OSMC/LibreELEC-style appliance (aarch64)
 - **manchineel** -- stub host, base + server (headless), no role assigned yet
 
 ## Common Commands
@@ -68,7 +67,7 @@ Every module that declares `sops.secrets` starts with a "Secrets" comment block 
 
 - No `specialArgs` beyond `inputs`; modules read everything else from `config`
 - Flake input modules are imported by the feature that configures them (e.g. `modules/base/nixvim.nix` imports `inputs.nixvim.nixosModules.nixvim`; `modules/home-manager.nix` wires up home-manager)
-- Defining a `flake.modules.*` entry activates nothing by itself; orphan features (`opensnitch`, `"services/headscale"`, `gateway`, `"services/ntfy"`, `freetube`) exist as names no host currently imports
+- Defining a `flake.modules.*` entry activates nothing by itself; orphan features (`opensnitch`, `"services/headscale"`, `gateway`, `"services/ntfy"`, `freetube`, `kodi`) exist as names no host currently imports
 - `home.stateVersion` lives in each host file and must never change after install
 - Containers run on rootless podman (`nixos.podman`); there is no docker. `docker` is an alias for podman
 - When a workaround exists only because of an actively tracked upstream issue (a library, nixpkgs, a tool), mark it with a `TODO` comment that links the issue and says what to remove or revert once it is fixed upstream. Example: the monospace fallback entries in `modules/workstation/fontconfig.nix` for alacritty issue 481
