@@ -21,7 +21,8 @@
 { config, lib, ... }: let
     keys = import ../_ssh-keys.nix;
     handle = ".ssh/id_ed25519_sk_rk_wouter@nitrokey-1";
-    # Desktop notification with summary "Nitrokey" and the given body. All
+    # Desktop notification with summary "Nitrokey", the given body and an
+    # optional urgency (low, normal or critical). All
     # touch notifications go through here and share one slot: the id of the
     # last one is kept in the runtime directory and the next one replaces it
     # instead of stacking a second popup on top. Two can legitimately follow
@@ -33,14 +34,27 @@
         slot="''${XDG_RUNTIME_DIR:-/tmp}/nitrokey-notification-id"
         previous=$(cat "$slot" 2>/dev/null)
         id=$(${lib.getExe pkgs.libnotify} --expire-time=15000 --print-id \
-            ''${previous:+--replace-id="$previous"} Nitrokey "$1" 2>/dev/null) || exit 1
-        echo "$id" > "$slot" 2>/dev/null
+            ''${previous:+--replace-id="$previous"} ''${2:+--urgency="$2"} \
+            Nitrokey "$1" 2>/dev/null) || exit 1
+        { echo "$id" > "$slot"; } 2>/dev/null
         exit 0
     '';
     # Announce a pending touch: on the terminal when the calling process has
     # one, otherwise as a desktop notification (a GUI client or editor plugin
-    # invoking git, a process without a controlling tty). Arguments: a short
-    # message and an optional detail.
+    # invoking git, a process without a controlling tty). Arguments: what the
+    # touch is for, completing "Touch the Nitrokey to ..." (or empty), and an
+    # optional detail.
+    #
+    # A sandboxed caller (Claude Code's bubblewrap, ../dev/claude-sandbox.nix)
+    # gets a /dev without hidraw nodes but still reaches the session bus, so
+    # it showed the touch prompt for a token it could never talk to, and the
+    # operation then failed with nothing on screen saying why. The token is
+    # recognised in sysfs, which bubblewrap leaves visible, by the Nitrokey
+    # USB vendor id 20A0. When it is plugged in but none of its /dev nodes is
+    # readable and writable, the announcement becomes a failure on stderr and
+    # the desktop, and the exit status is 1. An unplugged token is left
+    # alone: the caller may fall back to another identity, and libfido2
+    # reports a missing device itself.
     #
     # The terminal write first returns to column 0 and erases the line: the
     # caller may have left an unterminated progress line on screen (jj prints
@@ -54,9 +68,26 @@
     # live progress list on screen and its redraw wipes the line within
     # milliseconds, so the touch for a git+ssh pin went unannounced.
     announce = pkgs: pkgs.writeShellScript "nitrokey-announce" ''
+        unreachable() {
+            local dev uevent found=
+            for dev in /sys/class/hidraw/*; do
+                { uevent=$(< "$dev/device/uevent"); } 2>/dev/null || continue
+                case $uevent in *HID_ID=????:000020A0:*) ;; *) continue ;; esac
+                [ -r "/dev/''${dev##*/}" ] && [ -w "/dev/''${dev##*/}" ] && return 1
+                found=1
+            done
+            [ -n "$found" ]
+        }
+        if unreachable; then
+            msg="Nitrokey not reachable from this sandbox''${1:+, cannot $1}"
+            echo "$msg''${2:+ ($2)}" >&2
+            ${notify pkgs} "$msg''${2:+: $2}" critical || true
+            exit 1
+        fi
+        msg="Touch the Nitrokey''${1:+ to $1}"
         { [ "''${NITROKEY_ANNOUNCE:-}" != desktop ] \
-            && printf '\r\033[K%s\n' "$1''${2:+ ($2)}" > /dev/tty; } 2>/dev/null \
-            || ${notify pkgs} "$1''${2:+: $2}" \
+            && printf '\r\033[K%s\n' "$msg''${2:+ ($2)}" > /dev/tty; } 2>/dev/null \
+            || ${notify pkgs} "$msg''${2:+: $2}" \
             || true
     '';
 in {
@@ -76,7 +107,7 @@ in {
         # just with a notification saying why.
         askpass = pkgs.writeShellScriptBin "nitrokey-askpass" ''
             if [ "$SSH_ASKPASS_PROMPT" = none ]; then
-                exec ${announce pkgs} "Touch the Nitrokey" "$1"
+                exec ${announce pkgs} "" "$1"
             fi
             ${lib.getExe pkgs.libnotify} --expire-time=15000 ssh "No terminal to ask: $1" 2>/dev/null
             exit 1
@@ -99,7 +130,7 @@ in {
         touchNotify = pkgs.writeShellScript "nitrokey-touch-notify" ''
             [ -t 2 ] || exit 0
             ${pkgs.openssh}/bin/ssh -F /dev/null -S "$1" -O check x >/dev/null 2>&1 && exit 0
-            ${notify pkgs} "Touch the Nitrokey to connect to $2"
+            NITROKEY_ANNOUNCE=desktop ${announce pkgs} "connect to $2"
             exit 0
         '';
         # Delivered through an Include rather than inline in extraConfig: a
@@ -121,7 +152,7 @@ in {
         # when sops happens to try this identity first.
         agePlugin = pkgs.writeShellScriptBin "age-plugin-fido2-hmac" ''
             if [ "''${1:-}" = "--age-plugin=identity-v1" ]; then
-                ${announce pkgs} "Touch the Nitrokey to decrypt secrets"
+                ${announce pkgs} "decrypt secrets"
             fi
             exec ${lib.getExe pkgs.age-plugin-fido2-hmac} "$@"
         '';
@@ -181,10 +212,12 @@ in {
         # Unlike ssh, `ssh-keygen -Y sign` does not announce the touch at all
         # (its signing path has no notifier, so SSH_ASKPASS does not help
         # either), and git and jj capture its stderr anyway. This wrapper
-        # announces the touch itself before handing over to ssh-keygen.
+        # announces the touch itself before handing over to ssh-keygen, and
+        # stops there when the token is unreachable: signing always needs the
+        # token, so there is nothing for ssh-keygen to fall back to.
         sshKeygen = pkgs.writeShellScriptBin "ssh-keygen-touch" ''
             if [ "$1" = "-Y" ] && [ "$2" = "sign" ]; then
-                ${announce pkgs} "Touch the Nitrokey to sign"
+                ${announce pkgs} "sign" || exit 1
             fi
             exec ${pkgs.openssh}/bin/ssh-keygen "$@"
         '';
