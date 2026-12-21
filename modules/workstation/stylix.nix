@@ -62,6 +62,14 @@
             autoEnable = true;
             targets = {
                 hyprpaper.enable = lib.mkForce false;
+                # Stylix's river target still sets
+                # wayland.windowManager.river.settings, which home-manager
+                # renamed to river-classic.settings, so autoEnable makes every
+                # evaluation warn even though no host runs river.
+                # TODO: drop this once stylix's modules/river/hm.nix targets
+                # river-classic (https://github.com/nix-community/stylix/tree/master/modules/river);
+                # no upstream issue tracks the rename yet.
+                river.enable = false;
                 librewolf.profileNames = [ "default" ];
             };
             opacity.terminal = 0.95;

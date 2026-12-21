@@ -8,7 +8,6 @@
             enable = true;
             settings = {
                 server = {
-                    DOMAIN = "git.wouterjehee.com";
                     ROOT_URL = "https://git.wouterjehee.com/";
                     HTTP_ADDR = "127.0.0.1";
                     HTTP_PORT = 3001;

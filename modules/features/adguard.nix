@@ -8,14 +8,15 @@
 
         services.adguardhome = {
             enable = true;
-            # Web UI on port 3000, initial admin user is created via the
-            # onboarding wizard on first visit
-            port = 3000;
             openFirewall = true;
             # Settings below are only applied on first start, everything
             # stays editable through the web UI afterwards
             mutableSettings = true;
             settings = {
+                # Web UI on port 3000, initial admin user is created via the
+                # onboarding wizard on first visit. openFirewall reads the
+                # port from this address.
+                http.address = "0.0.0.0:3000";
                 dns = {
                     bind_hosts = [ "0.0.0.0" ];
                     upstream_dns = [

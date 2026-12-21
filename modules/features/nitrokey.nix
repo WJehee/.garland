@@ -136,7 +136,8 @@ in {
         programs.ssh.askPassword = "/run/current-system/sw/bin/nitrokey-askpass";
     };
 
-    # Sign git and jj commits with the token. Both point at the handle file
+    # Sign git and jj commits with the token, on push rather than on commit
+    # (see signPush below for git). Both point at the handle file
     # rather than the public key: ssh-keygen only consults ssh-agent when
     # given a public key, and the handle is never loaded into the agent.
     # jj signs on push instead of on every rewrite because each signature
@@ -159,14 +160,36 @@ in {
             fi
             exec ${pkgs.openssh}/bin/ssh-keygen "$@"
         '';
+        # `git sp [push args]`: push, first signing the tip commit when on
+        # main. Git commits are not signed by default because every signature
+        # costs a touch; only the commit that lands on main gets one, mirroring
+        # jj's sign-on-push below.
+        #
+        # Why not a pre-push hook: the hook runs after git has fixed the
+        # commits it is about to send, so amending there cannot change what is
+        # pushed. It would also need a global core.hooksPath, which shadows
+        # every repository's own .git/hooks (the devenv git-hooks included).
+        #
+        # The tip is only amended while no remote-tracking branch contains
+        # it: amending a commit that was already pushed would rewrite
+        # published history and the push would be rejected as non-fast-forward.
+        signPush = pkgs.writeShellScript "git-sign-push" ''
+            set -eu
+            if [ "$(git symbolic-ref --quiet --short HEAD || true)" = main ] \
+                && [ "$(git log -1 --format=%G? HEAD)" = N ] \
+                && [ -z "$(git branch --remotes --contains HEAD)" ]; then
+                git commit --amend --no-edit --no-verify --gpg-sign
+            fi
+            exec git push "$@"
+        '';
     in {
         programs.git.settings = {
             gpg.format = "ssh";
             gpg.ssh.program = lib.getExe sshKeygen;
             gpg.ssh.allowedSignersFile = "${allowedSigners}";
             user.signingkey = handlePath;
-            commit.gpgsign = true;
             tag.gpgsign = true;
+            alias.sp = "!${signPush}";
         };
         programs.jujutsu.settings = {
             signing = {
