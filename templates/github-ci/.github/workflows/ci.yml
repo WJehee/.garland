@@ -27,8 +27,8 @@ jobs:
     #   3. Store the private key line in a GitHub secret named SOPS_AGE_KEY:
     #        repo -> Settings -> Secrets and variables -> Actions
     #        -> New repository secret
-    #      Do not keep the private key anywhere else; your own age key
-    #      remains a recipient, so nothing is lost.
+    #      Do not keep the private key anywhere else; the Nitrokeys remain
+    #      recipients, so nothing is lost.
     #
     # Then uncomment and replace the placeholder command:
     #

@@ -189,10 +189,14 @@ ships a different OTP major than the `beam<NN>Packages` set in `devenv.nix`,
 ## Step 6: Secrets
 
 Only relevant when the secretspec add-on was chosen. It ships `secretspec.toml`
-and `.sops.yaml` with placeholder recipients; `just init` (step 2) has already
-set the project name in `secretspec.toml`. Remind the user to put their age
-public key in `.sops.yaml` before using `secretspec set`, and to add
-`secretspec: { enable: true }` to `devenv.yaml` once a secret is declared.
+and `.sops.yaml` with both Nitrokeys as age recipients, so it works as is
+(decrypting asks for a touch on the token); `just init` (step 2) has already
+set the project name in `secretspec.toml`. Secrets reach the dev shell through
+`use secretspec` in `.envrc` (every template has it; it needs the home-manager
+`dev` module), which exports them with one decrypt per direnv load. Do not add
+`secretspec: { enable: true }` to `devenv.yaml`: enable devenv's integration only
+if `devenv.nix` itself needs a secret at evaluation time, at the cost of an extra
+decrypt per load and the value landing in the Nix store if put in `env`.
 Do not create or touch any secret values.
 
 ## Step 7: Activate and smoke test
@@ -210,6 +214,6 @@ scaffold. On success:
 jj commit -m "Initial project scaffold"
 ```
 
-Finish by summarizing what was set up and any manual follow-ups (age keys, CI
+Finish by summarizing what was set up and any manual follow-ups (CI
 repo secrets, fuzz harness wiring, `just kani-setup`, clearing the cargo-vet
 exemption backlog with `just vet-suggest`).

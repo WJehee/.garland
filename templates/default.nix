@@ -103,13 +103,17 @@
         description = "Add-on: secretspec declarations plus sops config for secrets";
         welcomeText = ''
             Added secretspec.toml (declarations, committed) and .sops.yaml
-            (age recipients for the encrypted secrets.enc.yaml).
+            (both Nitrokeys as age recipients for the encrypted
+            secrets.enc.yaml; decrypting asks for a touch).
 
             - just init      # set the project name from the directory name
-            - put your age public key in .sops.yaml
-            - declare at least one secret in secretspec.toml, then enable
-              loading in devenv.yaml with `secretspec: { enable: true }`
+            - declare secrets in secretspec.toml
             - set values with `secretspec set`, verify with `secretspec check`
+            - `use secretspec` in .envrc exports them into the direnv shell
+              (one decrypt per load). Enable devenv's own integration
+              (`secretspec: { enable: true }` in devenv.yaml) only if devenv.nix
+              needs a secret at evaluation time: it costs an extra decrypt per
+              load, and a value put in `env` lands in the Nix store.
         '';
     };
     github-ci = {
