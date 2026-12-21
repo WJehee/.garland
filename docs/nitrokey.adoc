@@ -67,6 +67,37 @@ nitropy fido2 delete-credential --cred-id <id>
 
 Two resident credentials for the same application and username cannot coexist on one token, so delete a credential before recreating it.
 
+== Editing sops secrets with the token
+
+Each host decrypts its own `secrets/<host>.yaml` at activation with an age key derived from its SSH host key, which only root can read. Editing secrets (`just secrets <host>`, `sops updatekeys`) goes through the Nitrokey instead: both tokens are age recipients on every file in `.sops.yaml` (`&nitrokey`, `&nitrokey-backup`), so no age private key has to sit in your home directory.
+
+This uses `age-plugin-fido2-hmac`. The token derives an X25519 key from its hmac-secret extension and never reveals it. Encrypting only needs the recipient. Decrypting asks for a touch. The recipient also holds the credential id, so the machine needs no identity file. `modules/features/nitrokey.nix` puts the plugin on PATH and sets `SOPS_AGE_KEY` to the plugin's constant, non-secret "magic identity". It does this on every workstation, so nothing has to be enrolled per machine.
+
+=== Creating the sops credential on a token
+
+Once per token, with only that token plugged in:
+
+[source,bash]
+----
+age-plugin-fido2-hmac --no-pq -g
+----
+
+Answer the questions like this:
+
+* *No PIN.* A touch is enough, the same as for SSH.
+* *Store the credential id in the recipient,* so that no identity file is needed.
+
+It prints a recipient starting with `age1fido2-hmac1`. Put it in `.sops.yaml` as `&nitrokey` or `&nitrokey-backup` and list it in every `creation_rules` entry. Then re-encrypt every file while a key that can still decrypt them is available:
+
+[source,bash]
+----
+for f in secrets/*.yaml; do sops updatekeys -y "$f"; done
+----
+
+`--no-pq` keeps the recipient classic X25519. Every file is also encrypted to a host key, and host keys are X25519, so a post-quantum recipient would not make the files any stronger.
+
+The credential is not resident, so it does not take up a slot on the token. It also does not show up in `nitropy fido2 list-credentials`. The recipient in `.sops.yaml` is the only reference to it, so keep the recipient. Generating again creates a different credential. Resetting the token's FIDO2 application destroys the credential for good. The backup token's recipient on every file is what protects you against that.
+
 == Switching to the backup token
 
 When the daily token is lost or broken:

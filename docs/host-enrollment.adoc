@@ -7,7 +7,7 @@ Everything needed to take a machine from bare hardware to a fully enrolled host.
 On the admin machine:
 
 1. Add the host module under `modules/hosts/<host>`. `_hardware-configuration.nix` is generated during the install, but the file must exist for the flake to evaluate, so start with an empty module (`{ }`).
-2. If the host imports anything that declares sops secrets, `secrets/<host>.yaml` must exist before the first build. Every workstation does: the calendar module needs `noctalia-caldav-password` and `noctalia-storage-key` (see `modules/workstation/calendar.nix`). Add a `creation_rules` entry for `secrets/<host>.yaml` to `.sops.yaml` that lists only the admin machine's key, then create the file with `just secrets <host>`. The host's own key is added in the last step; until then the host cannot decrypt its secrets and the services that need them stay broken.
+2. If the host imports anything that declares sops secrets, `secrets/<host>.yaml` must exist before the first build. Every workstation does: the calendar module needs `noctalia-caldav-password` and `noctalia-storage-key` (see `modules/workstation/calendar.nix`). Add a `creation_rules` entry for `secrets/<host>.yaml` to `.sops.yaml` that lists only the two Nitrokey recipients (`*nitrokey`, `*nitrokey-backup`), then create the file with `just secrets <host>`. The host's own key is added in the last step; until then the host cannot decrypt its secrets and the services that need them stay broken.
 
 == 2. Boot the live USB
 
@@ -88,23 +88,21 @@ doas ssh-keygen -t ed25519 -N "" -C "root@$(hostname)" -f /etc/ssh/ssh_host_ed25
 
 To keep the identity of a previous install, restore the old key file to that path (mode 600) instead. The key is state on disk and not part of the configuration: losing it means repeating this step with a new key.
 
-Derive the age private key for your own user (so that `just secrets` works on this machine) and print the age public key:
+Print the age public key:
 
 [source,bash]
 ----
-mkdir -p ~/.config/sops/age
-doas cat /etc/ssh/ssh_host_ed25519_key \
-  | nix run nixpkgs#ssh-to-age -- -private-key \
-  | (umask 077; cat > ~/.config/sops/age/keys.txt)
 nix run nixpkgs#ssh-to-age -- -i /etc/ssh/ssh_host_ed25519_key.pub
 ----
+
+Do not derive the private key into `~/.config/sops/age/keys.txt`. Editing secrets goes through the Nitrokey, which every workstation can already use (see link:nitrokey.adoc[nitrokey.adoc]).
 
 For a server, the public key can also be read remotely: `ssh-keyscan -t ed25519 <host> | nix run nixpkgs#ssh-to-age`.
 
 Then make the host a recipient of its own secrets:
 
-1. Add the printed `age1...` key to `.sops.yaml` under `keys:` with an anchor (`&<host>`) and list it in the `creation_rules` entry for `secrets/<host>.yaml`, next to the admin machine's key.
-2. If `secrets/<host>.yaml` already exists (step 1), re-encrypt it for the new recipient. This must run on the admin machine, because the new host cannot decrypt the file yet:
+1. Add the printed `age1...` key to `.sops.yaml` under `keys:` with an anchor (`&<host>`) and list it in the `creation_rules` entry for `secrets/<host>.yaml`, next to the Nitrokey recipients.
+2. If `secrets/<host>.yaml` already exists (step 1), re-encrypt it for the new recipient. This needs the Nitrokey, because the new host's key is not a recipient yet:
 +
 [source,bash]
 ----

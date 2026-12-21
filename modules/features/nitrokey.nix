@@ -111,6 +111,20 @@ in {
             (lib.mapAttrsToList (name: node: ''
                 Match host ${name},${node.hostname} exec "${touchNotify} ~/.ssh/control-${name} ${name}"
             '') config.flake.deploy.nodes));
+        # age-plugin-fido2-hmac waits for the touch without saying so, and
+        # sops would not show it anyway: the plugin talks to sops over its
+        # stdin and stdout. The wrapper announces the touch itself, only in
+        # the identity-v1 state machine (decrypting). Encrypting goes through
+        # recipient-v1 and needs no touch, and -g asks for its touches itself.
+        # The wrapper cannot tell whether the file actually has a stanza for
+        # the token: one encrypted only to host keys still gets the message
+        # when sops happens to try this identity first.
+        agePlugin = pkgs.writeShellScriptBin "age-plugin-fido2-hmac" ''
+            if [ "''${1:-}" = "--age-plugin=identity-v1" ]; then
+                ${announce pkgs} "Touch the Nitrokey to decrypt secrets"
+            fi
+            exec ${lib.getExe pkgs.age-plugin-fido2-hmac} "$@"
+        '';
     in {
         hardware.nitrokey.enable = true;
         services.pcscd.enable = true;
@@ -120,7 +134,21 @@ in {
             nitrokey-app2
             libfido2
             askpass
+            # sops finds age plugins as age-plugin-<name> on PATH.
+            agePlugin
         ];
+
+        # Editing secrets with the token instead of a key file. Each token
+        # holds a FIDO2 credential whose hmac-secret output is an age X25519
+        # key; its recipient (age1fido2-hmac1..., in .sops.yaml) embeds the
+        # credential id, so decrypting needs no identity file, only this
+        # "magic identity" that tells sops to ask the plugin, which then
+        # asks the token. It is a constant printed by
+        # `age-plugin-fido2-hmac -m` and contains nothing secret. sops also
+        # still reads ~/.config/sops/age/keys.txt when present, so setting
+        # this variable does not lock out a machine that has a key file.
+        # Setting up a token: docs/nitrokey.adoc.
+        environment.variables.SOPS_AGE_KEY = "AGE-PLUGIN-FIDO2-HMAC-1VE5KGMEJ945X6CTRM2TF76";
 
         # Offer the token's key for every connection. ssh-keygen -K does not
         # use one of the default identity names, so ssh has to be told.
